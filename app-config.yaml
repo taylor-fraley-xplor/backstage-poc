@@ -272,3 +272,10 @@ mcpActions:
       filter:
         include:
           - id: xplor:mfe:*
+    catalog:
+      name: 'Backstage Catalog'
+      description: 'Read catalog entities, owners, systems, dependencies, and relationships.'
+      instructions: 'Use this server to answer questions about catalog entities and their relationships. Prefer read-only catalog queries.'
+      filter:
+        include:
+          - id: catalog:*
