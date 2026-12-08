@@ -196,6 +196,22 @@ catalog:
     - type: file
       target: /home/taylor/Projects/merchant-portal/xplor-shared-ui/add-backstage-catalog-info/catalog-info.yaml
 
+    # Quest Portal and shared configuration catalog data
+    - type: file
+      target: /home/taylor/Projects/quest-portal/add-backstage-catalog-info/catalog-info.yaml
+
+    - type: file
+      target: /home/taylor/Projects/apikey-service/catalog-info.yaml
+
+    - type: file
+      target: /home/taylor/Projects/commons-quest-web-starter/catalog-info.yaml
+
+    - type: file
+      target: /home/taylor/Projects/Properties/catalog-info.yaml
+
+    - type: file
+      target: /home/taylor/Projects/SettlementConfigurations/catalog-info.yaml
+
     # Local example template
     - type: file
       target: ../../examples/template/template.yaml
