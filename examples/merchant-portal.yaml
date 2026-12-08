@@ -1,0 +1,17 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: xplor-pay
+  description: Xplor Pay engineering group.
+spec:
+  type: team
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: merchant-portal
+  description: Merchant Portal frontend applications and shared UI libraries.
+spec:
+  owner: group:xplor-pay

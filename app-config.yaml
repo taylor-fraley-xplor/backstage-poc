@@ -7,12 +7,7 @@ app:
 
   extensions:
     # Default landing page configuration.
-    # The catalog is mounted at /catalog by default but is overridden here to
-    # serve as the root page. To switch to the Home page, comment out the
-    # catalog path override and uncomment the path override under page:home below.
-    - page:catalog:
-        config:
-          path: /
+    # The catalog is mounted at /catalog by default.
 
     # Visit tracking records which pages users navigate to and is disabled by default.
     # Enable it to populate the Most Visited and Recently Visited widgets on the Home page.
@@ -50,7 +45,7 @@ app:
               timeZone: Asia/Tokyo
     - page:home:
         config:
-          # path: /
+          path: /
           defaultConfig:
             - component: HomePageSearchBar
               column: 0
@@ -65,11 +60,6 @@ app:
               height: 11
             - component: HomePageStarredEntities
               column: 4
-              row: 2
-              width: 4
-              height: 4
-            - component: HomePageRandomJoke
-              column: 8
               row: 2
               width: 4
               height: 4
@@ -95,7 +85,7 @@ app:
               height: 4
 
 organization:
-  name: My Company
+  name: Xplor Pay
 
 backend:
   # Used for enabling authentication, secret is shared by all backend plugins
@@ -156,7 +146,7 @@ proxy:
 techdocs:
   builder: 'local' # Alternatives - 'external'
   generator:
-    runIn: 'docker' # Alternatives - 'local'
+    runIn: 'local' # Alternatives - 'docker'
   publisher:
     type: 'local' # Alternatives - 'googleGcs' or 'awsS3'. Read documentation for using alternatives.
 
@@ -188,9 +178,23 @@ catalog:
   rules:
     - allow: [Component, System, API, Resource, Location]
   locations:
-    # Local example data, file locations are relative to the backend process, typically `packages/backend`
+    # Merchant Portal catalog data
     - type: file
-      target: ../../examples/entities.yaml
+      target: ../../examples/merchant-portal.yaml
+      rules:
+        - allow: [Group, System]
+
+    - type: file
+      target: /home/taylor/Projects/merchant-portal/merchant-host-ui/add-backstage-catalog-info/catalog-info.yaml
+
+    - type: file
+      target: /home/taylor/Projects/merchant-portal/merchant-main-ui/add-backstage-catalog-info/catalog-info.yaml
+
+    - type: file
+      target: /home/taylor/Projects/merchant-portal/merchant-terminal-ui/add-backstage-catalog-info/catalog-info.yaml
+
+    - type: file
+      target: /home/taylor/Projects/merchant-portal/xplor-shared-ui/add-backstage-catalog-info/catalog-info.yaml
 
     # Local example template
     - type: file
