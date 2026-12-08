@@ -14,6 +14,10 @@ metadata:
   name: atlas
   title: Atlas
   description: Atlas team.
+  links:
+    - url: https://teams.microsoft.com/l/channel/19%3AV9fZvUl2WL8DJngAGwxtgWDRtrOnu5tNNiwPB6T723A1%40thread.tacv2/General?groupId=cd7e3e37-a5b3-4355-8092-cdc3291eb6cb&tenantId=60ae198f-5c79-4366-b9bc-144b9d52c178
+      title: Microsoft Teams
+      icon: chat
 spec:
   type: team
   parent: xplor-pay
@@ -25,6 +29,10 @@ metadata:
   name: jedis
   title: Jedis
   description: Jedis team.
+  links:
+    - url: https://teams.microsoft.com/l/channel/19%3AdlShyw9bcDToL5KQPRHcbv1Adwd_4KEgaI97BwCJ_AY1%40thread.tacv2/General?groupId=a2e7e72b-2e7b-485d-9a29-29e11ba3827f&tenantId=60ae198f-5c79-4366-b9bc-144b9d52c178
+      title: Microsoft Teams
+      icon: chat
 spec:
   type: team
   parent: xplor-pay
