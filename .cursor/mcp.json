@@ -1,11 +1,5 @@
 {
   "mcpServers": {
-    "backstage-catalog": {
-      "url": "http://localhost:7007/api/mcp-actions/v1/catalog",
-      "headers": {
-        "Authorization": "Bearer ${env:BACKSTAGE_MCP_TOKEN}"
-      }
-    },
     "backstage-local-workflows": {
       "url": "http://localhost:7007/api/mcp-actions/v1/local-workflows",
       "headers": {
