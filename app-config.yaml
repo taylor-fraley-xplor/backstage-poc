@@ -158,7 +158,7 @@ auth:
   # see https://backstage.io/docs/ai/mcp-actions#client-id-metadata-documents
   # to learn more about client id metadata documents
   clientIdMetadataDocuments:
-    enabled: false
+    enabled: true
     # Optional: restrict which `client_id` URLs are allowed (defaults to ['*'])
     # allowedClientIdPatterns:
     #   - 'https://example.com/*'
@@ -264,3 +264,11 @@ permission:
 mcpActions:
   name: 'My Company Backstage' # defaults to "backstage"
   description: 'Tools for managing your software catalog, creating new services from templates, and exploring your developer portal' # optional
+  servers:
+    local-workflows:
+      name: 'Local Backstage Workflows'
+      description: 'Local demo workflows for creating and cleaning up generated Xplor MFEs.'
+      instructions: 'Use these tools only for local demo repositories under /home/taylor/Projects/generated-mfes.'
+      filter:
+        include:
+          - id: xplor:mfe:*
