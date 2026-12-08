@@ -212,6 +212,18 @@ catalog:
     - type: file
       target: /home/taylor/Projects/SettlementConfigurations/catalog-info.yaml
 
+    # Microfrontend scaffolding catalog data
+    - type: file
+      target: /home/taylor/Projects/mfe-starter-kit/add-backstage-catalog-info/catalog-info.yaml
+
+    - type: file
+      target: /home/taylor/Projects/create-xplor-mfe/add-backstage-catalog-info/catalog-info.yaml
+
+    - type: file
+      target: ../../examples/templates/xplor-mfe-template.yaml
+      rules:
+        - allow: [Template]
+
     # Local example template
     - type: file
       target: ../../examples/template/template.yaml

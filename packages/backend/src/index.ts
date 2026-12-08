@@ -8,6 +8,8 @@
 
 import { createBackend } from '@backstage/backend-defaults';
 
+import { xplorScaffolderModule } from './scaffolderModule';
+
 const backend = createBackend();
 
 backend.add(import('@backstage/plugin-app-backend'));
@@ -19,6 +21,7 @@ backend.add(import('@backstage/plugin-scaffolder-backend-module-github'));
 backend.add(
   import('@backstage/plugin-scaffolder-backend-module-notifications'),
 );
+backend.add(xplorScaffolderModule);
 
 // techdocs plugin
 backend.add(import('@backstage/plugin-techdocs-backend'));

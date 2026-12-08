@@ -1,0 +1,76 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: create-xplor-mfe-local
+  title: Create Xplor Microfrontend Locally
+  description: Creates a local Angular microfrontend repo from the Xplor MFE starter kit.
+  tags:
+    - angular
+    - microfrontend
+    - local-demo
+spec:
+  owner: group:xplor-pay
+  type: microfrontend
+
+  parameters:
+    - title: Microfrontend Details
+      required:
+        - name
+        - rancherStack
+      properties:
+        name:
+          title: Project Name
+          type: string
+          description: Lowercase name for the generated repo, package, and catalog entity.
+          pattern: '^[a-z]([a-z0-9-]*[a-z0-9])?$'
+          ui:autofocus: true
+        description:
+          title: Description
+          type: string
+          default: Xplor Angular microfrontend.
+        rancherStack:
+          title: Rancher Stack
+          type: string
+          enum:
+            - merchant-portal
+            - boarding-web-application
+            - internal-admin
+          default: merchant-portal
+        system:
+          title: Backstage System
+          type: string
+          default: merchant-portal
+        includeSettlementConfigurations:
+          title: Depends on SettlementConfigurations
+          type: boolean
+          default: true
+
+    - title: Local Demo Settings
+      properties:
+        destinationRoot:
+          title: Destination Root
+          type: string
+          default: /home/taylor/Projects/generated-mfes
+        templatePath:
+          title: Local Starter Kit Template Path
+          type: string
+          default: /home/taylor/Projects/mfe-starter-kit/npx-create
+
+  steps:
+    - id: create-local
+      name: Create Local MFE Repo
+      action: xplor:mfe:create-local
+      input:
+        name: ${{ parameters.name }}
+        description: ${{ parameters.description }}
+        rancherStack: ${{ parameters.rancherStack }}
+        owner: group:xplor-pay
+        system: ${{ parameters.system }}
+        destinationRoot: ${{ parameters.destinationRoot }}
+        templatePath: ${{ parameters.templatePath }}
+        includeSettlementConfigurations: ${{ parameters.includeSettlementConfigurations }}
+
+  output:
+    links:
+      - title: Generated local repo
+        url: file://${{ steps['create-local'].output.projectPath }}
