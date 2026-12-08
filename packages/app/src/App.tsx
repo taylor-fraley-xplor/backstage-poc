@@ -1,8 +1,30 @@
 import { createApp } from '@backstage/frontend-defaults';
+import {
+  CatalogIndexPage,
+  CatalogTable,
+  type CatalogTableColumnsFunc,
+} from '@backstage/plugin-catalog';
 import catalogPlugin from '@backstage/plugin-catalog/alpha';
 import scaffolderPlugin from '@backstage/plugin-scaffolder/alpha';
 import { navModule } from './modules/nav';
 import { homeModule } from './modules/home';
+
+const catalogColumnsWithoutTags: CatalogTableColumnsFunc = context =>
+  CatalogTable.defaultColumnsFunc(context).filter(
+    column => column.field !== 'entity.metadata.tags',
+  );
+
+const compactCatalogPlugin = catalogPlugin.withOverrides({
+  extensions: [
+    catalogPlugin.getExtension('page:catalog').override({
+      params: {
+        loader: async () => (
+          <CatalogIndexPage columns={catalogColumnsWithoutTags} />
+        ),
+      },
+    }),
+  ],
+});
 
 const workflowsScaffolderPlugin = scaffolderPlugin.withOverrides({
   title: 'Workflows',
@@ -16,5 +38,5 @@ const workflowsScaffolderPlugin = scaffolderPlugin.withOverrides({
 });
 
 export default createApp({
-  features: [catalogPlugin, workflowsScaffolderPlugin, navModule, homeModule],
+  features: [compactCatalogPlugin, workflowsScaffolderPlugin, navModule, homeModule],
 });
