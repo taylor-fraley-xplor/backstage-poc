@@ -14,6 +14,8 @@ import { createTemplateAction } from '@backstage/plugin-scaffolder-node';
 
 const DEFAULT_TEMPLATE_PATH = '/home/taylor/Projects/mfe-starter-kit/npx-create';
 const DEFAULT_DESTINATION_ROOT = '/home/taylor/Projects/generated-mfes';
+const DEFAULT_LOCAL_CATALOG_REGISTRY =
+  '/home/taylor/Projects/backstage/examples/generated-local-mfes.yaml';
 const TEMPLATE_NAME = 'mfe-starter-kit';
 const RANCHER_STACK_PLACEHOLDER = 'mfe-rancher-stack';
 const FILES_TO_RENAME = [
@@ -53,6 +55,18 @@ spec:
   owner: ${options.owner}
   system: ${options.system}${dependsOn}
 `;
+}
+
+function appendToLocalCatalogRegistry(registryPath: string, entityYaml: string) {
+  const existing = existsSync(registryPath) ? readFileSync(registryPath, 'utf8') : '';
+  const entityName = entityYaml.match(/\n  name: ([^\n]+)/)?.[1];
+
+  if (entityName && existing.includes(`\n  name: ${entityName}\n`)) {
+    return;
+  }
+
+  const separator = existing.trim().length > 0 ? '\n---\n' : '';
+  writeFileSync(registryPath, `${existing.trimEnd()}${separator}${entityYaml}`, 'utf8');
 }
 
 export function createXplorMfeLocalAction() {
@@ -105,6 +119,13 @@ export function createXplorMfeLocalAction() {
               description: 'Local path to the starter kit template worktree.',
             })
             .default(DEFAULT_TEMPLATE_PATH),
+        localCatalogRegistryPath: z =>
+          z
+            .string({
+              description:
+                'Local Backstage catalog file where generated demo entities are registered.',
+            })
+            .default(DEFAULT_LOCAL_CATALOG_REGISTRY),
         includeSettlementConfigurations: z =>
           z
             .boolean({
@@ -117,6 +138,10 @@ export function createXplorMfeLocalAction() {
         projectPath: z =>
           z.string({
             description: 'Absolute path to the generated local repo.',
+          }),
+        catalogInfoPath: z =>
+          z.string({
+            description: 'Absolute path to the generated catalog-info.yaml.',
           }),
         entityRef: z =>
           z.string({
@@ -133,6 +158,7 @@ export function createXplorMfeLocalAction() {
         system: string;
         destinationRoot: string;
         templatePath: string;
+        localCatalogRegistryPath: string;
         includeSettlementConfigurations: boolean;
       };
 
@@ -184,16 +210,18 @@ export function createXplorMfeLocalAction() {
         writeFileSync(filePath, updated, 'utf8');
       }
 
-      writeFileSync(
-        join(projectPath, 'catalog-info.yaml'),
-        catalogInfo({
-          name: input.name,
-          description,
-          owner,
-          system,
-          includeSettlementConfigurations,
-        }),
-        'utf8',
+      const generatedCatalogInfo = catalogInfo({
+        name: input.name,
+        description,
+        owner,
+        system,
+        includeSettlementConfigurations,
+      });
+
+      writeFileSync(join(projectPath, 'catalog-info.yaml'), generatedCatalogInfo, 'utf8');
+      appendToLocalCatalogRegistry(
+        input.localCatalogRegistryPath ?? DEFAULT_LOCAL_CATALOG_REGISTRY,
+        generatedCatalogInfo,
       );
 
       execFileSync('git', ['init'], { cwd: projectPath, stdio: 'pipe' });
@@ -205,6 +233,7 @@ export function createXplorMfeLocalAction() {
 
       const entityRef = `component:default/${input.name}`;
       ctx.output('projectPath', projectPath);
+      ctx.output('catalogInfoPath', join(projectPath, 'catalog-info.yaml'));
       ctx.output('entityRef', entityRef);
       ctx.logger.info(`Created ${entityRef} at ${projectPath}`);
     },

@@ -55,6 +55,10 @@ spec:
           title: Local Starter Kit Template Path
           type: string
           default: /home/taylor/Projects/mfe-starter-kit/npx-create
+        localCatalogRegistryPath:
+          title: Local Catalog Registry Path
+          type: string
+          default: /home/taylor/Projects/backstage/examples/generated-local-mfes.yaml
 
   steps:
     - id: create-local
@@ -68,9 +72,13 @@ spec:
         system: ${{ parameters.system }}
         destinationRoot: ${{ parameters.destinationRoot }}
         templatePath: ${{ parameters.templatePath }}
+        localCatalogRegistryPath: ${{ parameters.localCatalogRegistryPath }}
         includeSettlementConfigurations: ${{ parameters.includeSettlementConfigurations }}
 
   output:
     links:
       - title: Generated local repo
         url: file://${{ steps['create-local'].output.projectPath }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['create-local'].output.entityRef }}

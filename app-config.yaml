@@ -224,6 +224,11 @@ catalog:
       rules:
         - allow: [Template]
 
+    - type: file
+      target: ../../examples/generated-local-mfes.yaml
+      rules:
+        - allow: [Component]
+
     # Local example template
     - type: file
       target: ../../examples/template/template.yaml
