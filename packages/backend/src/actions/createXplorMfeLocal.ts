@@ -100,7 +100,7 @@ export function createXplorMfeLocalAction() {
             .string({
               description: 'Backstage owner entity ref.',
             })
-            .default('group:xplor-pay'),
+            .default('group:atlas'),
         system: z =>
           z
             .string({
@@ -165,7 +165,7 @@ export function createXplorMfeLocalAction() {
       const templatePath = resolve(input.templatePath);
       const destinationRoot = resolve(input.destinationRoot);
       const projectPath = resolve(destinationRoot, input.name);
-      const owner = input.owner ?? 'group:xplor-pay';
+      const owner = input.owner ?? 'group:atlas';
       const system = input.system ?? 'merchant-portal';
       const description = input.description ?? 'Xplor Angular microfrontend.';
       const includeSettlementConfigurations =

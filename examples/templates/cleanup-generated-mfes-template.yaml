@@ -9,7 +9,7 @@ metadata:
     - local-demo
     - cleanup
 spec:
-  owner: group:xplor-pay
+  owner: group:atlas
   type: microfrontend
 
   parameters:

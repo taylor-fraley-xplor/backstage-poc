@@ -6,6 +6,28 @@ metadata:
   description: Xplor Pay engineering group.
 spec:
   type: team
+  children: [atlas, jedis]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: atlas
+  title: Atlas
+  description: Atlas team.
+spec:
+  type: team
+  parent: xplor-pay
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: jedis
+  title: Jedis
+  description: Jedis team.
+spec:
+  type: team
+  parent: xplor-pay
   children: []
 ---
 apiVersion: backstage.io/v1alpha1
@@ -14,7 +36,7 @@ metadata:
   name: merchant-portal
   description: Merchant Portal frontend applications and shared UI libraries.
 spec:
-  owner: group:xplor-pay
+  owner: group:atlas
 ---
 apiVersion: backstage.io/v1alpha1
 kind: System
@@ -22,4 +44,4 @@ metadata:
   name: quest-portal
   description: Quest Portal applications and supporting services.
 spec:
-  owner: group:xplor-pay
+  owner: group:jedis

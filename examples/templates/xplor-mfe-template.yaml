@@ -9,7 +9,7 @@ metadata:
     - microfrontend
     - local-demo
 spec:
-  owner: group:xplor-pay
+  owner: group:atlas
   type: microfrontend
 
   parameters:
@@ -68,7 +68,7 @@ spec:
         name: ${{ parameters.name }}
         description: ${{ parameters.description }}
         rancherStack: ${{ parameters.rancherStack }}
-        owner: group:xplor-pay
+        owner: group:atlas
         system: ${{ parameters.system }}
         destinationRoot: ${{ parameters.destinationRoot }}
         templatePath: ${{ parameters.templatePath }}
