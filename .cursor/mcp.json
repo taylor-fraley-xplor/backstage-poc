@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "backstage-catalog": {
+      "url": "http://localhost:7007/api/mcp-actions/v1/catalog"
+    },
+    "backstage-local-workflows": {
+      "url": "http://localhost:7007/api/mcp-actions/v1/local-workflows"
+    }
+  }
+}
