@@ -227,15 +227,14 @@ catalog:
         - allow: [Template]
 
     - type: file
+      target: ../../examples/templates/cleanup-generated-mfes-template.yaml
+      rules:
+        - allow: [Template]
+
+    - type: file
       target: ../../examples/generated-local-mfes.yaml
       rules:
         - allow: [Component]
-
-    # Local example template
-    - type: file
-      target: ../../examples/template/template.yaml
-      rules:
-        - allow: [Template]
 
     # Local example organizational data
     - type: file

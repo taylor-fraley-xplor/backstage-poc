@@ -1,0 +1,61 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: cleanup-generated-mfes
+  title: Clean Up Generated MFEs
+  description: Removes locally generated demo microfrontends and unregisters them from Backstage.
+  tags:
+    - microfrontend
+    - local-demo
+    - cleanup
+spec:
+  owner: group:xplor-pay
+  type: microfrontend
+
+  parameters:
+    - title: Cleanup Target
+      properties:
+        name:
+          title: Generated MFE Name
+          type: string
+          description: Leave blank to clean up all generated MFEs.
+          pattern: '^$|^[a-z]([a-z0-9-]*[a-z0-9])?$'
+          ui:autofocus: true
+        dryRun:
+          title: Dry Run
+          type: boolean
+          description: Report what would be removed without deleting files.
+          default: false
+
+    - title: Local Demo Settings
+      properties:
+        destinationRoot:
+          title: Destination Root
+          type: string
+          default: /home/taylor/Projects/generated-mfes
+        localCatalogRegistryPath:
+          title: Local Catalog Registry Path
+          type: string
+          default: /home/taylor/Projects/backstage/examples/generated-local-mfes.yaml
+        cleanupScriptPath:
+          title: Cleanup Script Path
+          type: string
+          default: /home/taylor/Projects/backstage/scripts/cleanup-generated-mfes.mjs
+
+  steps:
+    - id: cleanup
+      name: Clean Up Generated MFEs
+      action: xplor:mfe:cleanup-generated
+      input:
+        name: ${{ parameters.name }}
+        destinationRoot: ${{ parameters.destinationRoot }}
+        localCatalogRegistryPath: ${{ parameters.localCatalogRegistryPath }}
+        cleanupScriptPath: ${{ parameters.cleanupScriptPath }}
+        dryRun: ${{ parameters.dryRun }}
+
+  output:
+    text:
+      - title: Removed directories
+        content: ${{ steps.cleanup.output.removedDirectories }}
+      - title: Removed catalog entities
+        content: ${{ steps.cleanup.output.removedCatalogEntities }}
