@@ -31,3 +31,54 @@ spec:
   system: merchant-portal
   dependsOn:
     - resource:default/settlement-configurations
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: bs-test-mfe
+  description: Xplor Angular microfrontend.
+  tags:
+    - angular
+    - native-federation
+    - microfrontend
+spec:
+  type: microfrontend
+  lifecycle: experimental
+  owner: group:xplor-pay
+  system: merchant-portal
+  dependsOn:
+    - resource:default/settlement-configurations
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: bs-test-mfe-2
+  description: Xplor Angular microfrontend.
+  tags:
+    - angular
+    - native-federation
+    - microfrontend
+spec:
+  type: microfrontend
+  lifecycle: experimental
+  owner: group:xplor-pay
+  system: merchant-portal
+  dependsOn:
+    - resource:default/settlement-configurations
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: bs-test-mfe-3
+  description: Xplor Angular microfrontend.
+  tags:
+    - angular
+    - native-federation
+    - microfrontend
+spec:
+  type: microfrontend
+  lifecycle: experimental
+  owner: group:xplor-pay
+  system: merchant-portal
+  dependsOn:
+    - resource:default/settlement-configurations
