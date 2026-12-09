@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-mfe-1
+  description: Xplor Angular microfrontend.
+  tags:
+    - angular
+    - native-federation
+    - microfrontend
+spec:
+  type: microfrontend
+  lifecycle: experimental
+  owner: group:atlas
+  system: merchant-portal
+  dependsOn:
+    - resource:default/settlement-configurations
